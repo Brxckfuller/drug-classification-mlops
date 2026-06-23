@@ -35,6 +35,7 @@ model = Pipeline([
 model.fit(X, y)
 
 MODEL_PATH = BASE_DIR / "models" / "model.joblib"
+MODEL_PATH.parent.mkdir(exist_ok=True)
 
 joblib.dump(model, MODEL_PATH)
 
