@@ -1,46 +1,45 @@
 # Drug Classification MLOps Pipeline
 
-End-to-end machine learning pipeline for predicting drug prescriptions based on patient characteristics using Python, scikit-learn, Streamlit, GitHub Actions, and automated testing.
+This project predicts the most appropriate drug for a patient using basic clinical information such as age, sex, blood pressure, cholesterol level, and sodium-to-potassium ratio.
 
-## Overview
+The project was built to practise machine learning engineering and MLOps concepts including model training, testing, evaluation, CI/CD automation, and deployment through a simple web application.
 
-This project demonstrates a production-style machine learning workflow:
+---
 
-- Data ingestion and preprocessing
-- Model training with Random Forest
-- Automated evaluation and reporting
+## Project Overview
+
+The workflow consists of:
+
+- Data loading and preprocessing
+- Model training using Random Forest
+- Automated model evaluation
 - Unit testing with Pytest
-- Interactive prediction interface using Streamlit
-- CI/CD automation with GitHub Actions
-- Model artifact management
+- Continuous Integration with GitHub Actions
+- Interactive prediction interface with Streamlit
 
-## Dataset
+---
 
-Drug Classification Dataset
+## Technologies Used
 
-Features:
+- Python
+- Pandas
+- Scikit-learn
+- Joblib
+- Pytest
+- Streamlit
+- Matplotlib
+- GitHub Actions
 
-- Age
-- Sex
-- Blood Pressure
-- Cholesterol
-- Sodium-to-Potassium Ratio
+---
 
-Target:
+## Repository Structure
 
-- Drug Type
-  - DrugY
-  - drugA
-  - drugB
-  - drugC
-  - drugX
-
-## Project Structure
-
+```text
 drug-classification-mlops/
-
-├── .github/workflows/
-│   └── ci.yml
+│
+├── .github/
+│   └── workflows/
+│       └── ci.yml
 │
 ├── app/
 │   └── streamlit_app.py
@@ -56,6 +55,7 @@ drug-classification-mlops/
 │   └── confusion_matrix.png
 │
 ├── src/
+│   ├── __init__.py
 │   ├── train.py
 │   ├── evaluate.py
 │   └── predict.py
@@ -66,73 +66,132 @@ drug-classification-mlops/
 ├── requirements.txt
 ├── Makefile
 └── README.md
+```
 
-## Installation
+---
 
-Clone the repository:
+## Model Performance
+
+Current model performance:
+
+```text
+Accuracy: 97.5%
+```
+
+The evaluation pipeline automatically generates:
+
+- Accuracy report
+- Confusion matrix
+- Performance metrics
+
+Outputs are stored in the `reports/` directory.
+
+---
+
+## Running the Project
+
+### Clone the repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/Brxckfuller/drug-classification-mlops.git
+
 cd drug-classification-mlops
 ```
 
-Install dependencies:
+### Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## Train Model
+### Train the model
 
 ```bash
 make train
 ```
 
-This trains a Random Forest classifier and saves the model artifact.
-
-## Evaluate Model
-
-```bash
-make evaluate
-```
-
-Outputs:
-
-- Accuracy report
-- Confusion matrix visualization
-
-## Run Tests
+### Run tests
 
 ```bash
 make test
 ```
 
-## Launch Web App
+### Evaluate the model
+
+```bash
+make evaluate
+```
+
+### Launch the Streamlit application
 
 ```bash
 streamlit run app/streamlit_app.py
 ```
 
-## Technologies
+---
 
-- Python
-- Pandas
-- Scikit-learn
-- Joblib
-- Pytest
-- Streamlit
-- GitHub Actions
+## Continuous Integration
 
-## Results
+GitHub Actions automatically runs the pipeline whenever code is pushed to the repository.
 
-Current model accuracy:
+The workflow performs the following steps:
 
-97.5%
+1. Install dependencies
+2. Train the model
+3. Run automated tests
+4. Evaluate model performance
 
-## Future Improvements
+This ensures that every change is validated before being merged into the main codebase.
 
-- Model versioning with MLflow
-- Docker containerization
-- Cloud deployment
-- Automated retraining pipeline
-- Data validation with Great Expectations
+---
+
+## Streamlit Application
+
+The web application allows users to enter:
+
+- Age
+- Sex
+- Blood Pressure
+- Cholesterol Level
+- Sodium-to-Potassium Ratio
+
+The trained model then predicts the most appropriate drug classification in real time.
+
+---
+
+## Example Prediction
+
+Input:
+
+```text
+Age: 45
+Sex: M
+Blood Pressure: HIGH
+Cholesterol: HIGH
+Na_to_K Ratio: 15.5
+```
+
+Output:
+
+```text
+Predicted Drug: DrugY
+```
+
+---
+
+## Testing
+
+Unit tests are implemented using Pytest.
+
+Run the test suite with:
+
+```bash
+make test
+```
+
+Current status:
+
+```text
+1 test passed
+```
+---
