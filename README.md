@@ -195,3 +195,9 @@ Current status:
 1 test passed
 ```
 ---
+
+## Author
+
+Brock Fuller
+
+Master of Artificial Intelligence – RMIT University
